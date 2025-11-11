@@ -1,0 +1,463 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Malgun Gothic', '맑은 고딕', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+/* 헤더 영역 */
+header {
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 20px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+/* 내비게이션 메뉴 */
+nav {
+    margin-top: 10px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #555;
+    font-size: 16px;
+    padding: 8px 15px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #e8e8e8;
+    color: #2c3e50;
+}
+
+/* 메인 컨텐츠 영역 */
+main {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* 일기 작성 폼 */
+.diary-form {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.diary-form h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="date"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.form-group textarea {
+    min-height: 200px;
+    resize: vertical;
+}
+
+.submit-btn {
+    background-color: #3498db;
+    color: #fff;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #2980b9;
+}
+
+/* 푸터 */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    margin-top: 50px;
+}
+
+/* 다크모드 버튼 */
+.dark-mode-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.dark-mode-toggle:hover {
+    background-color: #2980b9;
+}
+
+/* 폰트 크기 조절 버튼 */
+.font-size-controls {
+    position: absolute;
+    top: 20px;
+    right: 150px;
+    display: flex;
+    gap: 5px;
+}
+
+.font-size-btn {
+    background-color: #27ae60;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.font-size-btn:hover {
+    background-color: #229954;
+}
+
+.font-size-btn.active {
+    background-color: #1e8449;
+    font-weight: bold;
+}
+
+body.dark-mode .font-size-btn {
+    background-color: #555;
+}
+
+body.dark-mode .font-size-btn:hover {
+    background-color: #666;
+}
+
+body.dark-mode .font-size-btn.active {
+    background-color: #444;
+}
+
+/* 폰트 크기 클래스 */
+body.font-small {
+    font-size: 14px;
+}
+
+body.font-small h1 {
+    font-size: 24px;
+}
+
+body.font-small h2 {
+    font-size: 20px;
+}
+
+body.font-medium {
+    font-size: 16px;
+}
+
+body.font-large {
+    font-size: 18px;
+}
+
+body.font-large h1 {
+    font-size: 32px;
+}
+
+body.font-large h2 {
+    font-size: 26px;
+}
+
+header {
+    position: relative;
+}
+
+/* 다크모드 스타일 */
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+}
+
+body.dark-mode header {
+    background-color: #2d2d2d;
+    border-bottom: 1px solid #444;
+}
+
+body.dark-mode h1 {
+    color: #e0e0e0;
+}
+
+body.dark-mode nav ul li a {
+    color: #b0b0b0;
+}
+
+body.dark-mode nav ul li a:hover {
+    background-color: #3d3d3d;
+    color: #fff;
+}
+
+body.dark-mode .diary-form {
+    background-color: #2d2d2d;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .diary-form h2 {
+    color: #e0e0e0;
+}
+
+body.dark-mode .form-group label {
+    color: #e0e0e0;
+}
+
+body.dark-mode .form-group input[type="text"],
+body.dark-mode .form-group input[type="date"],
+body.dark-mode .form-group textarea {
+    background-color: #1a1a1a;
+    border: 1px solid #444;
+    color: #e0e0e0;
+}
+
+body.dark-mode .form-group input[type="text"]:focus,
+body.dark-mode .form-group input[type="date"]:focus,
+body.dark-mode .form-group textarea:focus {
+    border-color: #3498db;
+}
+
+body.dark-mode footer {
+    color: #999;
+}
+
+body.dark-mode .dark-mode-toggle {
+    background-color: #555;
+}
+
+body.dark-mode .dark-mode-toggle:hover {
+    background-color: #666;
+}
+
+/* 일기 목록 영역 */
+.diary-list {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-top: 30px;
+}
+
+.diary-list h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.diary-item {
+    background-color: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    border-left: 4px solid #3498db;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.diary-item:hover {
+    background-color: #f0f0f0;
+    transform: translateX(5px);
+}
+
+.diary-item-title {
+    font-weight: bold;
+    font-size: 18px;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.diary-item-date {
+    font-size: 14px;
+    color: #777;
+}
+
+.diary-item-preview {
+    font-size: 14px;
+    color: #555;
+    margin-top: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+    font-size: 16px;
+}
+
+/* 일기 상세보기 모달 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    overflow: auto;
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 600px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: #000;
+}
+
+.modal-title {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.modal-date {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.modal-content-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+    white-space: pre-wrap;
+}
+
+/* 다크모드 스타일 추가 */
+body.dark-mode .diary-list {
+    background-color: #2d2d2d;
+}
+
+body.dark-mode .diary-list h2 {
+    color: #e0e0e0;
+}
+
+body.dark-mode .diary-item {
+    background-color: #1a1a1a;
+    border-left-color: #3498db;
+}
+
+body.dark-mode .diary-item:hover {
+    background-color: #252525;
+}
+
+body.dark-mode .diary-item-title {
+    color: #e0e0e0;
+}
+
+body.dark-mode .diary-item-date {
+    color: #999;
+}
+
+body.dark-mode .diary-item-preview {
+    color: #b0b0b0;
+}
+
+body.dark-mode .empty-message {
+    color: #666;
+}
+
+body.dark-mode .modal-content {
+    background-color: #2d2d2d;
+}
+
+body.dark-mode .close-btn {
+    color: #aaa;
+}
+
+body.dark-mode .close-btn:hover {
+    color: #fff;
+}
+
+body.dark-mode .modal-title {
+    color: #e0e0e0;
+}
+
+body.dark-mode .modal-date {
+    color: #999;
+}
+
+body.dark-mode .modal-content-text {
+    color: #e0e0e0;
+}
+
